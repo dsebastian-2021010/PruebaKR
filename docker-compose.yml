@@ -1,0 +1,114 @@
+version: "3.9"
+
+services:
+
+  mongo:
+    image: mongo:7
+    container_name: kinal-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  users-service:
+    build: ./services/users-service
+    container_name: users-service
+    ports:
+      - "3009:3009"
+    environment:
+      - PORT=3009
+      - MONGO_URI=mongodb://mongo:27017/usersdb
+    depends_on:
+      - mongo
+
+  documents-service:
+    build: ./services/documents-service
+    container_name: documents-service
+    ports:
+      - "3008:3008"
+    environment:
+      - PORT=3008
+      - MONGO_URI=mongodb://mongo:27017/documentsdb
+    depends_on:
+      - mongo
+
+  schedule-service:
+    build: ./services/schedule-service
+    container_name: schedule-service
+    ports:
+      - "3007:3007"
+    environment:
+      - PORT=3007
+      - MONGO_URI=mongodb://mongo:27017/scheduledb
+    depends_on:
+      - mongo
+
+  sections-service:
+    build: ./services/sections-service
+    container_name: sections-service
+    ports:
+      - "3006:3006"
+    environment:
+      - PORT=3006
+      - MONGO_URI=mongodb://mongo:27017/sectionsdb
+    depends_on:
+      - mongo
+
+  events-service:
+    build: ./services/events-service
+    container_name: events-service
+    ports:
+      - "3005:3005"
+    environment:
+      - PORT=3005
+      - MONGO_URI=mongodb://mongo:27017/eventsdb
+    depends_on:
+      - mongo
+
+  notifications-service:
+    build: ./services/notifications-service
+    container_name: notifications-service
+    ports:
+      - "3004:3004"
+    environment:
+      - PORT=3004
+      - MONGO_URI=mongodb://mongo:27017/notificationsdb
+    depends_on:
+      - mongo
+
+  reports-service:
+    build: ./services/reports-service
+    container_name: reports-service
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - MONGO_URI=mongodb://mongo:27017/reportsdb
+    depends_on:
+      - mongo
+
+  teacher-status-service:
+    build: ./services/teacher-status-service
+    container_name: teacher-status-service
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - MONGO_URI=mongodb://mongo:27017/teacherstatusdb
+    depends_on:
+      - mongo
+
+  chat-service:
+    build: ./services/chat-service
+    container_name: chat-service
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - MONGO_URI=mongodb://mongo:27017/chatservicedb
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:
